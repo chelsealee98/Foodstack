@@ -16,6 +16,22 @@ const Restaurants = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
+  async function handleDeleteButton(id: number) {
+    try {
+      const response = await fetch(`http://localhost:8000/restaurants/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status}`);
+      }
+      const newRestaurantList = restaurants.filter(
+        (restaurant) => restaurant.id !== id
+      );
+      setRestaurants(newRestaurantList);
+    } catch (error) {
+      console.error("Failed to delete restaurant:", error);
+    }
+  }
   async function fetchRestaurants() {
     try {
       const response = await fetch("http://localhost:8000/restaurants");
@@ -25,7 +41,7 @@ const Restaurants = () => {
     } catch (error) {
       setError(error as Error);
       setLoading(false);
-      console.error("Error loading Restaurants:", error);
+      console.error("Error loading restaurants:", error);
     }
   }
 
@@ -34,7 +50,7 @@ const Restaurants = () => {
   }, []);
 
   if (error) {
-    return <p className="error">{error.message}</p>;
+    return <div>Something went wrong loading restaurants, try again..</div>;
   }
   if (loading) {
     return <div>Loading...</div>;
@@ -51,10 +67,9 @@ const Restaurants = () => {
           <Link
             key={restaurant.id}
             to={`/restaurants/${restaurant.id}`} // route to detail page
-            style={{ textDecoration: "none", color: "inherit" }} // optional: removes link styling
+            style={{ textDecoration: "none", color: "inherit" }} //
           >
             <div
-              key={restaurant.id}
               className="restaurant-card"
               style={{
                 border: "1px solid #ccc",
@@ -63,6 +78,18 @@ const Restaurants = () => {
                 width: "200px",
               }}
             >
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  // stop  link from navigating to detail page
+                  e.stopPropagation();
+                  //   prevent link from being triggered
+                  handleDeleteButton(restaurant.id);
+                }}
+                className="delete"
+              >
+                Delete
+              </button>
               <img
                 src={restaurant.image_url}
                 alt={restaurant.name}

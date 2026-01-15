@@ -5,7 +5,9 @@ interface Dish {
   id: number;
   name: string;
 }
-
+// define data structure in typescript.
+// restaurant can either be null (before fetching) or a Restaurant object
+// typescript will warn you if api data doesnt match this shape
 interface Restaurant {
   id: number;
   name: string;
@@ -22,27 +24,33 @@ const RestaurantDetail = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    async function fetchRestaurant() {
-      try {
-        const response = await fetch(`http://localhost:8000/restaurants/${id}`);
-        if (!response.ok) throw new Error("Failed to fetch restaurant");
-        const data = await response.json();
-        setRestaurant(data);
-      } catch (err: any) {
-        setError(err.message);
-      } finally {
+  async function fetchRestaurantDetail() {
+    try {
+      const response = await fetch(`http://localhost:8000/restaurants/${id}`);
+      if (response.status === 404) {
+        setError("Restaurant not found");
         setLoading(false);
+        return;
       }
+      if (!response.ok) throw new Error("Failed to fetch restaurant");
+      const data = await response.json();
+      setRestaurant(data);
+      setLoading(false);
+    } catch (error) {
+      console.error(error);
+      setError("Error loading restaurant details:");
     }
-
-    fetchRestaurant();
+  }
+  useEffect(() => {
+    fetchRestaurantDetail();
   }, [id]);
 
   if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
+  if (error)
+    return (
+      <div>Something went wrong loading restaurant details, try again..</div>
+    );
   if (!restaurant) return <div>Restaurant not found</div>;
-
   return (
     <div>
       <h1>{restaurant.name}</h1>
