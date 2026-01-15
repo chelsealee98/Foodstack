@@ -100,7 +100,6 @@ INSERT INTO dishes (name, restaurant_id) VALUES
 ('Noodles with Spicy Sauce', 12),
 ('Chocolate & Mochi Xiao Long Bao', 12),
 ('Cucumber Salad', 12),
-('Chocolate & Mochi Xiao Long Bao', 12),
 ('Carbonara Ddeok-Bokki', 13),
 ('Spicy Fish Roe Pasta', 13),
 ('Banh Nam La', 17),

@@ -2,6 +2,7 @@ import "./App.css";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Restaurants from "./pages/Restaurants";
+import RestaurantDetails from "./pages/RestaurantDetail";
 
 const App = () => {
   return (
@@ -11,7 +12,7 @@ const App = () => {
       then it renders the corresponding component */}
       <Route path="/" element={<Home />} />
       <Route path="/restaurants" element={<Restaurants />} />
-      {/* <Route path="/restaurant/:id" element={<RestaurantDetail />} /> */}
+      <Route path="/restaurants/:id" element={<RestaurantDetails />} />
       {/* :id is a route parameter. tells React Router this is a variable part of the URL */}
     </Routes>
   );

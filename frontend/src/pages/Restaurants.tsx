@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 function intToDollar(price: number) {
   return "$".repeat(price);
 }
@@ -48,35 +48,41 @@ const Restaurants = () => {
         style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}
       >
         {restaurants.map((restaurant) => (
-          <div
+          <Link
             key={restaurant.id}
-            className="restaurant-card"
-            style={{
-              border: "1px solid #ccc",
-              borderRadius: "8px",
-              padding: "1rem",
-              width: "200px",
-            }}
+            to={`/restaurants/${restaurant.id}`} // route to detail page
+            style={{ textDecoration: "none", color: "inherit" }} // optional: removes link styling
           >
-            <img
-              src={restaurant.image_url}
-              alt={restaurant.name}
-              className="img"
+            <div
+              key={restaurant.id}
+              className="restaurant-card"
               style={{
-                width: "100%",
-                height: "160px",
-                objectFit: "cover",
-                borderRadius: "4px",
-                marginBottom: "0.5rem",
+                border: "1px solid #ccc",
+                borderRadius: "8px",
+                padding: "1rem",
+                width: "200px",
               }}
-            />
-            <div>
-              <strong>{restaurant.name}</strong>
+            >
+              <img
+                src={restaurant.image_url}
+                alt={restaurant.name}
+                className="img"
+                style={{
+                  width: "100%",
+                  height: "160px",
+                  objectFit: "cover",
+                  borderRadius: "4px",
+                  marginBottom: "0.5rem",
+                }}
+              />
+              <div>
+                <strong>{restaurant.name}</strong>
+              </div>
+              <div>{restaurant.cuisine_name}</div>
+              {restaurant.city}
+              <div>{intToDollar(restaurant.price)}</div>
             </div>
-            <div>{restaurant.cuisine_name}</div>
-            {restaurant.city}
-            <div>{intToDollar(restaurant.price)}</div>
-          </div>
+          </Link>
         ))}
       </div>
     </>
