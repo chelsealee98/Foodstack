@@ -23,6 +23,9 @@ class DBRestaurant(Base):
     image_url: Mapped[str] = mapped_column()
 
     dishes: Mapped[list["DBDish"]] = relationship(back_populates="restaurant")
+    dishes: Mapped[list["DBDish"]] = relationship(
+        "DBDish", cascade="all, delete-orphan"
+    )
 
 
 class DBDish(Base):

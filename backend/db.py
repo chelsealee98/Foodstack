@@ -2,6 +2,7 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker, joinedload
 from schemas import RestaurantOut, DishOut
 from db_models import DBRestaurant
+from fastapi import HTTPException
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/testingdatabase"
 

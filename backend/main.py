@@ -31,4 +31,5 @@ def endpoint_get_restaurant(restaurant_id: int) -> RestaurantOut:
 @app.delete("/restaurants/{restaurant_id}")
 def endpoint_delete_restaurant(restaurant_id: int):
     if not delete_restaurant(restaurant_id):
-        raise HTTPException(status_code=404, detail="Item not found")
+        raise HTTPException(status_code=404, detail="Restaurant not found")
+    return {"message": "Restaurant deleted successfully"}
