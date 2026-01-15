@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from db import get_all_restaurants
+from db import get_all_restaurants, get_restaurant_with_dishes
 from schemas import RestaurantOut
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -8,7 +8,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5174"],  # your React dev server
+    allow_origins=["http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -18,3 +18,11 @@ app.add_middleware(
 @app.get("/restaurants")
 def endpoint_get_all_restaurants() -> list[RestaurantOut]:
     return get_all_restaurants()
+
+
+@app.get("/restaurants/{restaurant_id}")
+def endpoint_get_restaurant(restaurant_id: int) -> RestaurantOut:
+    restaurant = get_restaurant_with_dishes(restaurant_id)
+    if restaurant is None:
+        raise HTTPException(status_code=404, detail="Item not found")
+    return restaurant

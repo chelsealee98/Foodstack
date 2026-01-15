@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine, select
-from sqlalchemy.orm import sessionmaker
-from schemas import RestaurantOut
+from sqlalchemy.orm import sessionmaker, joinedload
+from schemas import RestaurantOut, DishOut
 from db_models import DBRestaurant
 
 DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/testingdatabase"
@@ -26,3 +26,29 @@ def get_all_restaurants() -> list[RestaurantOut]:
             )
             restaurants.append(result)
     return restaurants
+
+
+def get_restaurant_with_dishes(restaurant_id: int) -> RestaurantOut | None:
+    with SessionLocal() as session:
+        stmt = (
+            select(DBRestaurant)
+            .options(joinedload(DBRestaurant.dishes), joinedload(DBRestaurant.cuisine))
+            .where(DBRestaurant.id == restaurant_id)
+        )
+
+        restaurant = session.scalar(stmt)
+        if restaurant is None:
+            return None
+
+        return RestaurantOut(
+            id=restaurant.id,
+            name=restaurant.name,
+            cuisine_id=restaurant.cuisine_id,
+            price=restaurant.price,
+            city=restaurant.city,
+            image_url=restaurant.image_url,
+            cuisine_name=restaurant.cuisine.name,
+            favorite_dishes=[
+                DishOut(id=dish.id, name=dish.name) for dish in restaurant.dishes
+            ],
+        )

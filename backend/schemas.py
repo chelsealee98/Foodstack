@@ -1,4 +1,5 @@
 from pydantic import BaseModel, ConfigDict
+from typing import List
 
 
 # class MyBaseModel(BaseModel):
@@ -10,6 +11,17 @@ from pydantic import BaseModel, ConfigDict
 #     """
 
 #     model_config = ConfigDict(from_attributes=True)
+
+
+class DishCreate(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    name: str
+
+
+class DishOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
 
 
 class RestaurantCreate(BaseModel):
@@ -30,14 +42,4 @@ class RestaurantOut(BaseModel):
     city: str
     image_url: str
     cuisine_name: str
-
-
-class DishCreate(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    name: str
-
-
-class DishOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
-    name: str
+    favorite_dishes: List[DishOut] = []

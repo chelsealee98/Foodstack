@@ -22,13 +22,15 @@ class DBRestaurant(Base):
     city: Mapped[str] = mapped_column()
     image_url: Mapped[str] = mapped_column()
 
+    dishes: Mapped[list["DBDish"]] = relationship(back_populates="restaurant")
+
 
 class DBDish(Base):
     __tablename__ = "dishes"
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column()
     restaurant_id: Mapped[int] = mapped_column(ForeignKey("restaurants.id"))
-    restaurant: Mapped["DBRestaurant"] = relationship()
+    restaurant: Mapped["DBRestaurant"] = relationship(back_populates="dishes")
 
 
 class DBCuisine(Base):
