@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from db import get_all_restaurants, get_restaurant_with_dishes
+from db import get_all_restaurants, get_restaurant_with_dishes, delete_restaurant
 from schemas import RestaurantOut
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -26,3 +26,9 @@ def endpoint_get_restaurant(restaurant_id: int) -> RestaurantOut:
     if restaurant is None:
         raise HTTPException(status_code=404, detail="Item not found")
     return restaurant
+
+
+@app.delete("/restaurants/{restaurant_id}")
+def endpoint_delete_restaurant(restaurant_id: int):
+    if not delete_restaurant(restaurant_id):
+        raise HTTPException(status_code=404, detail="Item not found")

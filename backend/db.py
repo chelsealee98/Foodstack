@@ -52,3 +52,14 @@ def get_restaurant_with_dishes(restaurant_id: int) -> RestaurantOut | None:
                 DishOut(id=dish.id, name=dish.name) for dish in restaurant.dishes
             ],
         )
+
+
+def delete_restaurant(restaurant_id: int) -> bool:
+    with SessionLocal() as session:
+        stmt = select(DBRestaurant).where(DBRestaurant.id == restaurant_id)
+        restaurant_object = session.scalar(stmt)
+        if restaurant_object is None:
+            return False
+        session.delete(restaurant_object)
+        session.commit()
+        return True
