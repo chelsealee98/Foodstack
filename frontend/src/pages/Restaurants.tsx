@@ -32,6 +32,7 @@ const Restaurants = () => {
       console.error("Failed to delete restaurant:", error);
     }
   }
+
   async function fetchRestaurants() {
     try {
       const response = await fetch("http://localhost:8000/restaurants");
@@ -59,6 +60,13 @@ const Restaurants = () => {
   return (
     <>
       <h1>Restaurants</h1>
+      <Link
+        to="/addrestaurant"
+        className="add-restaurants-button"
+        style={{ color: "white", textDecoration: "none" }}
+      >
+        Add Restaurant
+      </Link>
       <div
         id="restaurants-list"
         style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}
@@ -87,9 +95,16 @@ const Restaurants = () => {
                   handleDeleteButton(restaurant.id);
                 }}
                 className="delete"
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  fontSize: "18px",
+                }}
               >
-                Delete
+                🗑️
               </button>
+
               <img
                 src={restaurant.image_url}
                 alt={restaurant.name}
