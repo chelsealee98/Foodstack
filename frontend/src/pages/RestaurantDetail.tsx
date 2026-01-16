@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 
 interface Dish {
   id: number;
@@ -19,6 +19,8 @@ interface Restaurant {
 }
 
 const RestaurantDetail = () => {
+  const navigate = useNavigate();
+
   const { id } = useParams<{ id: string }>();
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [loading, setLoading] = useState(true);
@@ -66,6 +68,21 @@ const RestaurantDetail = () => {
           </li>
         ))}
       </ul>
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          navigate(`/restaurants`);
+        }}
+        className="back-to-restaurants-button"
+        style={{
+          background: "none",
+          border: "none",
+          cursor: "pointer",
+          fontSize: "18px",
+        }}
+      >
+        Back to Restaurants
+      </button>
     </div>
   );
 };
