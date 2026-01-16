@@ -1,6 +1,11 @@
 from fastapi import FastAPI, HTTPException
-from db import get_all_restaurants, get_restaurant_with_dishes, delete_restaurant
-from schemas import RestaurantOut
+from db import (
+    get_all_restaurants,
+    get_restaurant_with_dishes,
+    delete_restaurant,
+    add_restaurant,
+)
+from schemas import RestaurantOut, RestaurantCreate
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -15,11 +20,13 @@ app.add_middleware(
 )
 
 
+# get list of restaurants
 @app.get("/restaurants")
 def endpoint_get_all_restaurants() -> list[RestaurantOut]:
     return get_all_restaurants()
 
 
+# get a restaurant by id with its dishes
 @app.get("/restaurants/{restaurant_id}")
 def endpoint_get_restaurant(restaurant_id: int) -> RestaurantOut:
     restaurant = get_restaurant_with_dishes(restaurant_id)
@@ -28,8 +35,22 @@ def endpoint_get_restaurant(restaurant_id: int) -> RestaurantOut:
     return restaurant
 
 
+# delete a restaurant by id
 @app.delete("/restaurants/{restaurant_id}")
 def endpoint_delete_restaurant(restaurant_id: int):
     if not delete_restaurant(restaurant_id):
         raise HTTPException(status_code=404, detail="Restaurant not found")
     return {"message": "Restaurant deleted successfully"}
+
+
+# create a restaurant
+@app.post("/restaurants")
+def endpoint_new_restaurant(restaurant: RestaurantCreate) -> RestaurantOut:
+    return add_restaurant(restaurant)
+
+
+# update a restaurant
+
+# delete a dish by id
+# create a dish
+# update a dish by id

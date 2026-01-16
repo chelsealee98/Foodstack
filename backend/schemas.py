@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict
-from typing import List
+from typing import List, Optional
 
 
 # class MyBaseModel(BaseModel):
@@ -41,5 +41,5 @@ class RestaurantOut(BaseModel):
     price: int
     city: str
     image_url: str
-    cuisine_name: str
+    cuisine_name: Optional[str] = None
     favorite_dishes: List[DishOut] = []

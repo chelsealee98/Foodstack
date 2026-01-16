@@ -22,10 +22,10 @@ class DBRestaurant(Base):
     city: Mapped[str] = mapped_column()
     image_url: Mapped[str] = mapped_column()
 
-    dishes: Mapped[list["DBDish"]] = relationship(back_populates="restaurant")
     dishes: Mapped[list["DBDish"]] = relationship(
-        "DBDish", cascade="all, delete-orphan"
+        "DBDish", back_populates="restaurant", cascade="all, delete-orphan"
     )
+    # if restaurant is deleted, all its dishes are deleted too
 
 
 class DBDish(Base):
