@@ -43,3 +43,12 @@ class RestaurantOut(BaseModel):
     image_url: str
     cuisine_name: Optional[str] = None
     favorite_dishes: List[DishOut] = []
+
+
+class RestaurantUpdate(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    name: str
+    cuisine_id: int
+    price: int
+    city: str
+    image_url: str

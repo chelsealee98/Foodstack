@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker, joinedload
-from schemas import RestaurantOut, DishOut, RestaurantCreate
+from schemas import RestaurantOut, DishOut, RestaurantCreate, RestaurantUpdate
 from db_models import DBRestaurant
 
 
@@ -97,3 +97,39 @@ def add_restaurant(restaurant_data: RestaurantCreate) -> RestaurantOut:
         #     DishOut(id=dish.id, name=dish.name) for dish in db_restaurant.dishes
         # ],
     )
+
+
+def update_restaurant(
+    restaurant_id: int, restaurant: RestaurantUpdate
+) -> RestaurantOut | None:
+    with SessionLocal() as session:
+        stmt = select(DBRestaurant).where(DBRestaurant.id == restaurant_id)
+        db_restaurant = session.scalar(stmt)
+        if db_restaurant is None:
+            return None
+        if restaurant.name is not None:
+            db_restaurant.name = restaurant.name
+        if restaurant.cuisine_id is not None:
+            db_restaurant.cuisine_id = restaurant.cuisine_id
+        if restaurant.price is not None:
+            db_restaurant.price = restaurant.price
+        if restaurant.city is not None:
+            db_restaurant.city = restaurant.city
+        if restaurant.image_url is not None:
+            db_restaurant.image_url = restaurant.image_url
+
+        session.commit()
+        session.refresh(db_restaurant)
+
+        return RestaurantOut(
+            id=db_restaurant.id,
+            name=db_restaurant.name,
+            cuisine_id=db_restaurant.cuisine_id,
+            price=db_restaurant.price,
+            city=db_restaurant.city,
+            image_url=db_restaurant.image_url,
+            cuisine_name=db_restaurant.cuisine.name,
+            favorite_dishes=[
+                DishOut(id=dish.id, name=dish.name) for dish in db_restaurant.dishes
+            ],
+        )

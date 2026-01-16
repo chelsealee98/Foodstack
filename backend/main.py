@@ -4,8 +4,9 @@ from db import (
     get_restaurant_with_dishes,
     delete_restaurant,
     add_restaurant,
+    update_restaurant,
 )
-from schemas import RestaurantOut, RestaurantCreate
+from schemas import RestaurantOut, RestaurantCreate, RestaurantUpdate
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -50,6 +51,15 @@ def endpoint_new_restaurant(restaurant: RestaurantCreate) -> RestaurantOut:
 
 
 # update a restaurant
+@app.put("/restaurabts/{restaurant_id}")
+async def endpoint_update_restaurant(
+    restaurant_id: int, restaurant: RestaurantUpdate
+) -> RestaurantOut:
+    updated_restaurant = update_restaurant(restaurant_id, restaurant)
+    if updated_restaurant is None:
+        raise HTTPException(status_code=404, detail="Restaurantnot found")
+    return updated_restaurant
+
 
 # delete a dish by id
 # create a dish
