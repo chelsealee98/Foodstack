@@ -1,4 +1,4 @@
-# React Fullstack Project
+# Foodstack: React Fullstack Project
 
 
 
